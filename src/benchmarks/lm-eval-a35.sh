@@ -33,9 +33,13 @@ limit_arg=()
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
+# A client-side tokenizer is required for mmlu's loglikelihood scoring (it
+# computes context vs continuation lengths locally); the served model name is
+# also the HF repo id, so it resolves from the local HF cache. Generative tasks
+# (gsm8k) don't use it. Requests still go as text (tokenized_requests=False).
 lm_eval \
   --model local-completions \
-  --model_args "base_url=${TARGET}/v1/completions,model=${MODEL},num_concurrent=${CONC},tokenized_requests=False,tokenizer_backend=None,max_length=8192" \
+  --model_args "base_url=${TARGET}/v1/completions,model=${MODEL},num_concurrent=${CONC},tokenized_requests=False,tokenizer=${MODEL},tokenizer_backend=huggingface,max_length=8192" \
   --tasks "$TASKS" \
   --output_path "$tmp" \
   "${limit_arg[@]}"
