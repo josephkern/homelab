@@ -1,5 +1,5 @@
 def main():
-    print("Hello from homelab!")
+    print("Hello from dotfiles!")
 
 
 if __name__ == "__main__":
