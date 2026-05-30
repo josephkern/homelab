@@ -1,0 +1,6 @@
+{
+  "lastChangelogVersion": "0.78.0",
+  "packages": [
+    "npm:pi-smart-fetch"
+  ]
+}
